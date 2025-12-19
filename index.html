@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Calculators | Scientific, Normal, GST, EMI, BMI</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#f0fdf4;
+  --card:#ffffff;
+  --text:#0f172a;
+  --btn:#e2e8f0;
+  --accent:#0ea5a4;
+}
+body.dark{
+  --bg:#0f172a;
+  --card:#1e293b;
+  --text:#e5e7eb;
+  --btn:#334155;
+  --accent:#38bdf8;
+}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header{
+  text-align:center;
+  padding:20px;
+}
+.options{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  max-width:1000px;
+  margin:auto;
+  padding:20px;
+}
+.option-card{
+  background:var(--card);
+  padding:25px;
+  border-radius:16px;
+  text-align:center;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+.card{
+  display:none;
+  max-width:420px;
+  margin:30px auto;
+  background:var(--card);
+  padding:25px;
+  border-radius:18px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+.card h2{
+  text-align:center;
+  color:var(--accent);
+}
+input{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+  background:var(--btn);
+  color:var(--text);
+}
+button{
+  width:100%;
+  padding:14px;
+  margin-top:12px;
+  border-radius:12px;
+  border:none;
+  background:linear-gradient(135deg,var(--accent),#22c55e);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+}
+.back-btn{
+  background:transparent;
+  color:var(--accent);
+}
+.calc-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+  margin-top:10px;
+}
+.calc-grid button{
+  padding:12px;
+  font-size:16px;
+}
+.history{
+  margin-top:15px;
+  max-height:120px;
+  overflow-y:auto;
+  font-size:13px;
+}
+.history div{
+  border-bottom:1px solid #ccc;
+  padding:4px 0;
+}
+.top-controls{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.top-controls button{
+  padding:6px 12px;
+  font-size:13px;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  font-size:13px;
+  color:#64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Smart Calculators</h1>
+  <p>Scientific • Normal • GST • EMI • BMI</p>
+  <div class="top-controls">
+    <button onclick="toggleTheme()">Dark / Light</button>
+  </div>
+</header>
+
+<!-- OPTIONS -->
+<section class="options" id="options">
+  <div class="option-card" onclick="openCalc('scientific')">Scientific Calculator</div>
+  <div class="option-card" onclick="openCalc('normal')">Normal Calculator</div>
+  <div class="option-card" onclick="openCalc('gst')">GST Calculator</div>
+  <div class="option-card" onclick="openCalc('emi')">EMI Calculator</div>
+  <div class="option-card" onclick="openCalc('bmi')">BMI Calculator</div>
+</section>
+
+<!-- SCIENTIFIC -->
+<section class="card" id="scientific">
+  <h2>Scientific Calculator</h2>
+  <div class="top-controls">
+    <button onclick="toggleAngle()" id="angleBtn">DEG</button>
+  </div>
+  <input id="sciDisplay" readonly>
+  <div class="calc-grid">
+    <button onclick="sciAdd('7')">7</button><button onclick="sciAdd('8')">8</button>
+    <button onclick="sciAdd('9')">9</button><button onclick="sciAdd('/')">÷</button>
+    <button onclick="sciAdd('4')">4</button><button onclick="sciAdd('5')">5</button>
+    <button onclick="sciAdd('6')">6</button><button onclick="sciAdd('*')">×</button>
+    <button onclick="sciAdd('1')">1</button><button onclick="sciAdd('2')">2</button>
+    <button onclick="sciAdd('3')">3</button><button onclick="sciAdd('-')">−</button>
+    <button onclick="sciAdd('0')">0</button><button onclick="sciAdd('.')">.</button>
+    <button onclick="sciCalc()">=</button><button onclick="sciAdd('+')">+</button>
+    <button onclick="sciFunc('sin')">sin</button>
+    <button onclick="sciFunc('cos')">cos</button>
+    <button onclick="sciFunc('tan')">tan</button>
+    <button onclick="sciFunc('sqrt')">√</button>
+    <button onclick="sciClear()" note style="grid-column:span 4;">Clear</button>
+  </div>
+  <div class="history" id="sciHistory"></div>
+  <button class="back-btn" onclick="goBack()">⬅ Back</button>
+</section>
+
+<!-- NORMAL -->
+<section class="card" id="normal">
+  <h2>Normal Calculator</h2>
+  <input id="normalDisplay" readonly>
+  <div class="calc-grid">
+    <button onclick="normAdd('7')">7</button><button onclick="normAdd('8')">8</button>
+    <button onclick="normAdd('9')">9</button><button onclick="normAdd('/')">÷</button>
+    <button onclick="normAdd('4')">4</button><button onclick="normAdd('5')">5</button>
+    <button onclick="normAdd('6')">6</button><button onclick="normAdd('*')">×</button>
+    <button onclick="normAdd('1')">1</button><button onclick="normAdd('2')">2</button>
+    <button onclick="normAdd('3')">3</button><button onclick="normAdd('-')">−</button>
+    <button onclick="normAdd('0')">0</button><button onclick="normAdd('.')">.</button>
+    <button onclick="normCalc()">=</button><button onclick="normAdd('+')">+</button>
+    <button onclick="normClear()" style="grid-column:span 4;">Clear</button>
+  </div>
+  <div class="history" id="normHistory"></div>
+  <button class="back-btn" onclick="goBack()">⬅ Back</button>
+</section>
+
+<!-- GST -->
+<section class="card" id="gst">
+  <h2>GST Calculator</h2>
+  <input id="gstAmount" type="number" placeholder="Amount">
+  <input id="gstRate" type="number" placeholder="GST %">
+  <button onclick="calculateGST()">Calculate GST</button>
+  <div id="gstResult" class="result"></div>
+  <button class="back-btn" onclick="goBack()">⬅ Back</button>
+</section>
+
+<!-- EMI -->
+<section class="card" id="emi">
+  <h2>EMI Calculator</h2>
+  <input id="loan" type="number" placeholder="Loan Amount">
+  <input id="rate" type="number" placeholder="Interest %">
+  <input id="tenure" type="number" placeholder="Years">
+  <button onclick="calculateEMI()">Calculate EMI</button>
+  <div id="emiResult" class="result"></div>
+  <button class="back-btn" onclick="goBack()">⬅ Back</button>
+</section>
+
+<!-- BMI -->
+<section class="card" id="bmi">
+  <h2>BMI Calculator</h2>
+  <input id="bmiWeight" type="number" placeholder="Weight (kg)">
+  <input id="bmiHeight" type="number" placeholder="Height (cm)">
+  <button onclick="calculateBMI()">Calculate BMI</button>
+  <div id="bmiResult" class="result"></div>
+  <button class="back-btn" onclick="goBack()">⬅ Back</button>
+</section>
+
+<footer>© 2025 Smart Calculators</footer>
+
+<script>
+let degreeMode=true;
+function toggleTheme(){document.body.classList.toggle("dark");}
+function toggleAngle(){
+  degreeMode=!degreeMode;
+  angleBtn.innerText=degreeMode?"DEG":"RAD";
+}
+function openCalc(id){
+  options.style.display="none";
+  ["scientific","normal","gst","emi","bmi"].forEach(c=>document.getElementById(c).style.display="none");
+  document.getElementById(id).style.display="block";
+}
+function goBack(){
+  options.style.display="grid";
+  ["scientific","normal","gst","emi","bmi"].forEach(c=>document.getElementById(c).style.display="none");
+}
+
+/* Scientific */
+function sciAdd(v){sciDisplay.value+=v;}
+function sciCalc(){
+  try{
+    let exp=sciDisplay.value;
+    let res=Function("return "+exp)();
+    sciDisplay.value=res;
+    sciHistory.innerHTML="<div>"+exp+" = "+res+"</div>"+sciHistory.innerHTML;
+  }catch{sciDisplay.value="Error";}
+}
+function sciClear(){sciDisplay.value="";}
+function sciFunc(f){
+  let v=parseFloat(sciDisplay.value);
+  if(isNaN(v))return;
+  let rad=degreeMode?v*Math.PI/180:v;
+  let r=f=="sin"?Math.sin(rad):
+        f=="cos"?Math.cos(rad):
+        f=="tan"?Math.tan(rad):
+        Math.sqrt(v);
+  sciDisplay.value=r;
+  sciHistory.innerHTML="<div>"+f+"("+v+") = "+r+"</div>"+sciHistory.innerHTML;
+}
+
+/* Normal */
+function normAdd(v){normalDisplay.value+=v;}
+function normCalc(){
+  try{
+    let exp=normalDisplay.value;
+    let res=Function("return "+exp)();
+    normalDisplay.value=res;
+    normHistory.innerHTML="<div>"+exp+" = "+res+"</div>"+normHistory.innerHTML;
+  }catch{normalDisplay.value="Error";}
+}
+function normClear(){normalDisplay.value="";}
+
+/* Keyboard */
+document.addEventListener("keydown",e=>{
+  if(document.getElementById("scientific").style.display=="block"){
+    if("0123456789+-*/().".includes(e.key))sciAdd(e.key);
+    if(e.key=="Enter")sciCalc();
+    if(e.key=="Backspace")sciDisplay.value=sciDisplay.value.slice(0,-1);
+  }
+  if(document.getElementById("normal").style.display=="block"){
+    if("0123456789+-*/().".includes(e.key))normAdd(e.key);
+    if(e.key=="Enter")normCalc();
+    if(e.key=="Backspace")normalDisplay.value=normalDisplay.value.slice(0,-1);
+  }
+});
+
+/* GST */
+function calculateGST(){
+  let a=gstAmount.value,r=gstRate.value;
+  if(!a||!r){gstResult.innerHTML="Enter values";return;}
+  let gst=a*r/100;
+  gstResult.innerHTML=`CGST ₹${(gst/2).toFixed(2)}<br>SGST ₹${(gst/2).toFixed(2)}<br>Total ₹${(+a+gst).toFixed(2)}`;
+}
+
+/* EMI */
+function calculateEMI(){
+  let p=loan.value,r=rate.value/12/100,n=tenure.value*12;
+  if(!p||!r||!n){emiResult.innerHTML="Enter values";return;}
+  let emi=(p*r*Math.pow(1+r,n))/(Math.pow(1+r,n)-1);
+  emiResult.innerHTML=`Monthly EMI: ₹${emi.toFixed(2)}`;
+}
+
+/* BMI */
+function calculateBMI(){
+  let w=bmiWeight.value,h=bmiHeight.value/100;
+  if(!w||!h){bmiResult.innerHTML="Enter values";return;}
+  let bmi=(w/(h*h)).toFixed(2);
+  bmiResult.innerHTML=`BMI: ${bmi}`;
+}
+</script>
+
+</body>
+</html>
